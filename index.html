@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HumanizeAI — AI Text Humanizer</title>
-  <meta name="description" content="Turn AI-generated text into natural, human-sounding writing." />
+  <title>HumanizeAI — Simple AI Text Humanizer</title>
+  <meta name="description" content="Turn robotic AI-generated drafts into natural, clear, human-sounding writing in seconds." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -20,22 +20,109 @@
           <p class="subtitle">Make AI-generated text read naturally, clearly, and human.</p>
         </div>
       </div>
+      <div class="header-actions">
+        <button id="cleverToggleBtn" type="button" class="btn btn-ghost">Clever AI Widget</button>
+        <button id="sampleBtn" type="button" class="btn btn-ghost">Load Sample</button>
+      </div>
     </header>
 
-    <main class="main">
-      <section class="widget-card" aria-label="AI Humanizer">
+    <main id="builtInView" class="main">
+      <section class="controls" aria-label="Humanizer settings">
+        <div class="control-group">
+          <span class="control-label">Tone</span>
+          <div class="pill-group" role="radiogroup" aria-label="Writing tone">
+            <button type="button" class="pill active" data-tone="natural" aria-checked="true" role="radio">Natural</button>
+            <button type="button" class="pill" data-tone="casual" aria-checked="false" role="radio">Casual</button>
+            <button type="button" class="pill" data-tone="professional" aria-checked="false" role="radio">Professional</button>
+            <button type="button" class="pill" data-tone="academic" aria-checked="false" role="radio">Academic</button>
+            <button type="button" class="pill" data-tone="concise" aria-checked="false" role="radio">Concise</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="strengthSelect" class="control-label">Rewrite Level</label>
+          <select id="strengthSelect" class="select">
+            <option value="light">Light (preserve wording)</option>
+            <option value="balanced" selected>Balanced (recommended)</option>
+            <option value="strong">Strong (deeper rewrite)</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="editor-grid">
+        <!-- Input Panel -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">
+              <h2>AI / Draft Text</h2>
+              <span id="inputScoreBadge" class="badge badge-neutral" title="Estimated AI-pattern density">AI Pattern: —</span>
+            </div>
+            <div class="panel-actions">
+              <button id="pasteBtn" type="button" class="btn btn-small btn-ghost">Paste</button>
+              <button id="clearBtn" type="button" class="btn btn-small btn-ghost">Clear</button>
+            </div>
+          </div>
+
+          <textarea
+            id="inputText"
+            class="textarea"
+            placeholder="Paste your AI-generated text here... (Ctrl/Cmd + Enter to humanize)"
+            spellcheck="true"
+          ></textarea>
+
+          <div class="panel-footer">
+            <span id="inputStats" class="stats">0 words · 0 chars</span>
+            <button id="humanizeBtn" type="button" class="btn btn-primary">
+              <span>Humanize Text</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Output Panel -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">
+              <h2>Humanized Output</h2>
+              <span id="outputScoreBadge" class="badge badge-neutral" title="Estimated AI-pattern density after rewriting">AI Pattern: —</span>
+            </div>
+            <div class="panel-actions">
+              <label class="toggle">
+                <input id="diffToggle" type="checkbox" />
+                <span>Show changes</span>
+              </label>
+              <button id="rephraseBtn" type="button" class="btn btn-small btn-ghost" title="Generate another variation" disabled>Variation</button>
+              <button id="copyBtn" type="button" class="btn btn-small btn-secondary" disabled>Copy</button>
+            </div>
+          </div>
+
+          <div id="outputText" class="output-area empty" aria-live="polite">
+            <span class="placeholder-text">Your humanized text will appear here.</span>
+          </div>
+
+          <div class="panel-footer">
+            <span id="outputStats" class="stats">0 words · 0 chars</span>
+            <span id="changeSummary" class="stats"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section id="cleverView" class="main clever-hidden" aria-label="Clever AI Humanizer">
+      <div class="panel widget-panel">
         <div
           data-clever-widget="07ad5f2ba6fa45c0868cddf3718ec1fa"
           data-theme="auto"
         ></div>
-      </section>
-    </main>
+      </div>
+    </section>
 
     <footer class="footer">
-      <p>Powered by Clever AI Humanizer</p>
+      <p>Runs locally in your browser — fast, private, and free. Scores are heuristic estimates of common AI writing patterns.</p>
     </footer>
   </div>
 
+  <script src="humanizer.js"></script>
+  <script src="app.js"></script>
   <script src="https://widgets.cleverhumanizer.ai/widget.js" async></script>
 </body>
 </html>
